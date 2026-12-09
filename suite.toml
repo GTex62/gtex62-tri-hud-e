@@ -1,0 +1,54 @@
+suite_id = "tri-hud-e"
+name = "gtex62-tri-hud-e"
+version = "0.1.0"
+core_requirement = ">=1.0,<2.0"
+
+[repo]
+layout = "core-native"
+
+[entrypoints]
+theme_dir   = "theme"
+lua_dir     = "lua"
+widgets_dir = "widgets"
+scripts_dir = "scripts"
+
+[assets]
+design_dir        = "design"
+docs_dir          = "docs"
+shared_assets_dir = "../gtex62-shared-assets"
+fonts_dir         = "../gtex62-shared-assets/fonts"
+icons_dir         = "../gtex62-shared-assets/icons"
+wallpapers_dir    = "../gtex62-shared-assets/wallpapers"
+
+[theme]
+default_palette = "tactical"
+palette_catalog = "theme/tri-hud-palettes.lua"
+palette_format  = "tone-ladder"
+# No palette_catalog_syntax: core has no extractor for the tone-ladder shape, so
+# scripts/start-conky.sh prompts for mode and palette itself.
+
+[launch]
+companion = false
+
+[[instances.chassis]]
+id          = "main"
+conf        = "widgets/tri-hud-main.conky.conf"
+description = "The whole HUD: calendar strip, network and system rails, weather and station model, bottom arrays"
+
+[data]
+# Documentation only. The binding file (suites/tri-hud-e.toml) is what the core
+# launcher reads. Keep the two lists in step. See docs/phase1-decisions.md §1.2.
+domains = [
+  "time",
+  "system",
+  "network",
+  "net",
+  "connectivity",
+  "calendar",
+  "orb",
+  "weather",
+  "aviation",
+  "air",
+  "solar",
+  "pfsense",
+]
