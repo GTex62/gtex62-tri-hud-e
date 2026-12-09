@@ -11,7 +11,7 @@ Working record for the conversion. Background: [phase0-audit.md](phase0-audit.md
 | Item | State |
 | --- | --- |
 | `suite.toml`, README, LICENSE, `.gitignore` | Done |
-| Binding template `gtex62-core/examples/runtime/suites/tri-hud-e.toml.example` | Done, not committed in core |
+| Binding template `gtex62-core/examples/runtime/suites/tri-hud-e.toml.example` | Done; in core 0.21.1 |
 | `scripts/bootstrap-runtime.sh`, `scripts/start-conky.sh` | Done |
 | Palette catalog (55 palettes, dark/light) | Done |
 | Theme, layout, panels files; window conf; placeholder renderer | Done |
