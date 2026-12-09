@@ -4,6 +4,8 @@ The core-native conversion of [gtex62-tri-hud](https://github.com/GTex62/gtex62-
 full-width tactical HUD drawn with Cairo, with its data supplied by
 [gtex62-core](https://github.com/GTex62/gtex62-core).
 
+![tri-hud-e in dark mode with the midnight wallpaper and the atmos bottom section](screenshots/tri-hud-e-main-dark-midnight.jpg)
+
 **Status:** version 0.1.0. All panels are converted. See [docs/conversion-runbook.md](docs/conversion-runbook.md).
 
 ## Requirements
@@ -37,3 +39,5 @@ first run.
 - **Traffic meters:** optional, for a pfSense router. Set `ifaces = true` under
   `[providers.pfsense]` in `~/.config/gtex62-core/core.toml`; otherwise they read `OFF`.
   Interfaces and scales are in `theme.traffic_meters`.
+- **Screenshots:** before sharing one, set `theme.screenshot.wan_ip` to a placeholder and restart,
+  then set it back to `""`. It masks the WAN address only.

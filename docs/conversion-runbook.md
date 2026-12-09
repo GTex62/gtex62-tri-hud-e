@@ -196,7 +196,7 @@ animation, light and dark.
 
 ## Core issues found
 
-Fixed in core on 2026-12-08 (changelog, "Unreleased"): the system collector reported the root
+Fixed in core on 2026-12-08 (core 0.21.1): the system collector reported the root
 disk's figures for an unmounted disk, and a hung network share could stall its other readings.
 This suite keeps its own mount check.
 
