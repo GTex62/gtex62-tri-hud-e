@@ -41,3 +41,36 @@ first run.
   Interfaces and scales are in `theme.traffic_meters`.
 - **Screenshots:** before sharing one, set `theme.screenshot.wan_ip` to a placeholder and restart,
   then set it back to `""`. It masks the WAN address only.
+
+## Pollen
+
+The `FLORA` and `SPORE` meters show a typical year, not live readings: the table has one row per
+day, and the meters show today's. The bundled tables, in `gtex62-shared-assets/data/pollen/`, are
+Memphis-area reference data. If you live somewhere else, make your own:
+
+1. Generate a CSV for your area from local pollen data, or with an AI model and the prompt below.
+   An AI-made table is an estimate, so compare it with a local pollen calendar.
+2. Save it in `~/.config/conky/gtex62-shared-assets/data/pollen/`, for example
+   `pollen_portland_or.csv`.
+3. In `theme/tri-hud-theme.lua`, set `theme.biome.pollen.files` to your file:
+   `files = { "pollen_portland_or.csv" },`
+4. Restart the suite. If the meters have no markers, check the file name.
+
+Example prompt (change the place and file name):
+
+```text
+Generate a CSV file for a Conky pollen memory table for the Portland, Oregon metro area.
+
+Requirements:
+- Output only CSV data, no markdown fences or explanation.
+- Include a header row.
+- Columns must be: doy,tree,grass,weed,mold
+- Provide one row for every day of the year from 1 to 365.
+- tree, grass, weed, and mold values should be normalized integers from 0 to 100.
+- Use realistic seasonal pollen and mold-spore patterns for Portland, Oregon, with smooth
+  transitions rather than abrupt jumps.
+- Peak tree pollen should be in spring, grass pollen in late spring to early summer, weed pollen
+  later in summer, and spores highest in warmer/damper parts of the year.
+- Keep winter values low but not necessarily zero.
+- Make the file usable as-is for a local file named pollen_portland_or.csv.
+```
