@@ -274,18 +274,13 @@ binding already covers every domain used here.
 | --- | --- |
 | Data | Met (exceptions: notes a and b above) |
 | Theme | Met |
-| Rendering | Met, except the window position has not been re-measured |
-| Launch | Met, except the running Conky processes have not been counted |
+| Rendering | Met |
+| Launch | Met |
 | Cleanup | Met |
 
-Both open items, with the suite running:
-
-```bash
-xwininfo -root -tree | grep -i conky; pgrep -af conky
-```
-
-Expected: one process for `tri-hud-main.conky.conf`, with a 2322×1302 window centered on its
-monitor.
+Measured on the desktop (2026-12-08): one `conky` process, the launcher and its 16 refresh loops,
+all matching the PID files; the window is 2322×1302 at +4599+429, which is the legacy +759+429
+on the second 3840-wide monitor. **Phase 8 is complete.**
 
 ---
 
